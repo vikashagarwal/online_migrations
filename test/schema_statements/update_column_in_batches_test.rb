@@ -82,7 +82,7 @@ module SchemaStatements
     def test_update_column_in_batches_value_is_subquery
       Milestone.create!
 
-      refute_sql('"milestones"."points" != (SELECT') do
+      refute_sql('"milestones"."points" IS DISTINCT FROM (SELECT') do
         connection.update_column_in_batches(:milestones, :points,
           Arel.sql("(SELECT m1.points FROM milestones m1 WHERE m1.id = milestones.id)"))
       end

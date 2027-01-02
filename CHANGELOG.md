@@ -1,5 +1,7 @@
 ## master (unreleased)
 
+- Fix `backfill_column_for_type_change` to keep `NULL`s of a column with a default
+
 ## 0.38.0 (2027-01-02)
 
 - Fix `backfill_columns_in_background` to not skip rows where multiple of the columns are `NULL`

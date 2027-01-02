@@ -89,12 +89,7 @@ module OnlineMigrations
 
         # Ignore subqueries in conditions
         if !value.is_a?(Arel::Nodes::SqlLiteral) || !value.to_s.match?(/select\s+/i)
-          arel_column = model.arel_table[column_name]
-          if value.nil?
-            arel_column.not_eq(nil)
-          else
-            arel_column.not_eq(value).or(arel_column.eq(nil))
-          end
+          model.arel_table[column_name].is_distinct_from(value)
         end
       end
 

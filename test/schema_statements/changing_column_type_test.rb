@@ -197,6 +197,16 @@ module SchemaStatements
       assert_equal ["rails", u.id], result
     end
 
+    def test_backfill_column_for_type_change_keeps_nulls_of_column_with_default
+      @connection.change_column_default(:projects, :star_count, 0)
+      clear_caches
+      p = Project.create!(description: "Required description", star_count: nil)
+
+      change_column_type(:projects, :star_count, :integer)
+      Project.reset_column_information
+      assert_nil p.reload.star_count
+    end
+
     def test_backfill_column_for_type_change_type_cast_function
       clear_caches
       p = Project.create!(description: "Required description", settings: '{"key":"value"}')

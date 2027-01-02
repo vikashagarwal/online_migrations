@@ -316,11 +316,11 @@ Instead of the traditional output:
    (37.7ms)  ALTER TABLE "users" ADD "admin" boolean DEFAULT NULL
    (0.5ms)  ALTER TABLE "users" ALTER COLUMN "admin" SET DEFAULT FALSE
   TRANSACTION (0.3ms)  COMMIT
-   Load (0.3ms)  SELECT "users"."id" FROM "users" WHERE ("users"."admin" != FALSE OR "users"."admin" IS NULL) ORDER BY "users"."id" ASC LIMIT $1  [["LIMIT", 1]]
-   Load (0.5ms)  SELECT "users"."id" FROM "users" WHERE ("users"."admin" != FALSE OR "users"."admin" IS NULL) AND "users"."id" >= 1 ORDER BY "users"."id" ASC LIMIT $1 OFFSET $2  [["LIMIT", 1], ["OFFSET", 1000]]
-  #<Class:0x00007f8ae3703f08> Update All (9.6ms)  UPDATE "users" SET "admin" = $1 WHERE ("users"."admin" != FALSE OR "users"."admin" IS NULL) AND "users"."id" >= 1 AND "users"."id" < 1001  [["admin", false]]
-   Load (0.8ms)  SELECT "users"."id" FROM "users" WHERE ("users"."admin" != FALSE OR "users"."admin" IS NULL) AND "users"."id" >= 1001 ORDER BY "users"."id" ASC LIMIT $1 OFFSET $2  [["LIMIT", 1], ["OFFSET", 1000]]
-  #<Class:0x00007f8ae3703f08> Update All (1.5ms)  UPDATE "users" SET "admin" = $1 WHERE ("users"."admin" != FALSE OR "users"."admin" IS NULL) AND "users"."id" >= 1001  [["admin", false]]
+   Load (0.3ms)  SELECT "users"."id" FROM "users" WHERE "users"."admin" IS DISTINCT FROM FALSE ORDER BY "users"."id" ASC LIMIT $1  [["LIMIT", 1]]
+   Load (0.5ms)  SELECT "users"."id" FROM "users" WHERE "users"."admin" IS DISTINCT FROM FALSE AND "users"."id" >= 1 ORDER BY "users"."id" ASC LIMIT $1 OFFSET $2  [["LIMIT", 1], ["OFFSET", 1000]]
+  #<Class:0x00007f8ae3703f08> Update All (9.6ms)  UPDATE "users" SET "admin" = $1 WHERE "users"."admin" IS DISTINCT FROM FALSE AND "users"."id" >= 1 AND "users"."id" < 1001  [["admin", false]]
+   Load (0.8ms)  SELECT "users"."id" FROM "users" WHERE "users"."admin" IS DISTINCT FROM FALSE AND "users"."id" >= 1001 ORDER BY "users"."id" ASC LIMIT $1 OFFSET $2  [["LIMIT", 1], ["OFFSET", 1000]]
+  #<Class:0x00007f8ae3703f08> Update All (1.5ms)  UPDATE "users" SET "admin" = $1 WHERE "users"."admin" IS DISTINCT FROM FALSE AND "users"."id" >= 1001  [["admin", false]]
    -> 0.1814s
    (0.4ms)  SET lock_timeout TO '5s'
 == 20220106214827 AddAdminToUsers: migrated (0.1840s) =========================
